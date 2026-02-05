@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.bank</groupId>
+        <artifactId>payment-project</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>payment-ear</artifactId>
+    <packaging>ear</packaging>
+    <name>Payment Management System - EAR</name>
+
+    <dependencies>
+        <!-- Web Module (WAR) -->
+        <dependency>
+            <groupId>com.bank</groupId>
+            <artifactId>payment-application</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+
+        <!-- Business Logic Module -->
+        <dependency>
+            <groupId>com.bank</groupId>
+            <artifactId>payment-service</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Persistence Module -->
+        <dependency>
+            <groupId>com.bank</groupId>
+            <artifactId>payment-persistence</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- API Module -->
+        <dependency>
+            <groupId>com.bank</groupId>
+            <artifactId>payment-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Common Module -->
+        <dependency>
+            <groupId>com.bank</groupId>
+            <artifactId>payment-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>payment-system</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ear-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <version>8</version>
+                    <defaultLibBundleDir>lib</defaultLibBundleDir>
+                    <outputFileNameMapping>...</outputFileNameMapping>
+                    
+                    <modules>
+                        <!-- Web Module -->
+                        <webModule>
+                            <groupId>com.bank</groupId>
+                            <artifactId>payment-application</artifactId>
+                            <contextRoot>/payment</contextRoot>
+                            <bundleFileName>payment-application.war</bundleFileName>
+                        </webModule>
+
+                        <!-- EJB/JAR Modules -->
+                        <jarModule>
+                            <groupId>com.bank</groupId>
+                            <artifactId>payment-service</artifactId>
+                            <bundleFileName>payment-service.jar</bundleFileName>
+                        </jarModule>
+
+                        <jarModule>
+                            <groupId>com.bank</groupId>
+                            <artifactId>payment-persistence</artifactId>
+                            <bundleFileName>payment-persistence.jar</bundleFileName>
+                        </jarModule>
+
+                        <jarModule>
+                            <groupId>com.bank</groupId>
+                            <artifactId>payment-api</artifactId>
+                            <bundleFileName>payment-api.jar</bundleFileName>
+                        </jarModule>
+
+                        <jarModule>
+                            <groupId>com.bank</groupId>
+                            <artifactId>payment-common</artifactId>
+                            <bundleFileName>payment-common.jar</bundleFileName>
+                        </jarModule>
+                    </modules>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
